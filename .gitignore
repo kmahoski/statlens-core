@@ -1,0 +1,18 @@
+node_modules
+dist
+coverage
+.env*
+*.local
+*.log
+.DS_Store
+.next
+next-env.d.ts
+*.tsbuildinfo
+public/sw.js
+out
+
+# Local data and downloaded project files
+*.statlens
+*.csv
+*.tsv
+checks/

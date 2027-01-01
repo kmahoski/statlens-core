@@ -1,0 +1,329 @@
+.imp-dialog {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0;
+  margin: auto;
+  z-index: 100;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 32px);
+  box-shadow: 0 22px 70px #07152835;
+  font-size: 14px;
+}
+.imp-dialog::backdrop {
+  background: #0f1b2e73;
+}
+.imp-shell {
+  display: flex;
+  flex-direction: column;
+  width: min(480px, 100vw - 28px);
+  max-height: calc(100dvh - 36px);
+}
+.imp-review {
+  width: min(860px, 100vw - 28px);
+}
+.imp-dialog :where(h2, h3, p) {
+  margin: 0;
+}
+.imp-header,
+.imp-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+}
+.imp-header {
+  border-bottom: 1px solid var(--line);
+}
+.imp-header div {
+  min-width: 0;
+}
+.imp-header h2 {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+.imp-header p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.imp-dialog p,
+.imp-drop span {
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.imp-footer {
+  border-top: 1px solid var(--line);
+}
+.imp-dialog button {
+  min-height: 36px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 550;
+  background: var(--surface);
+  cursor: pointer;
+  color: var(--ink);
+}
+.imp-dialog .imp-close {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  min-width: 36px;
+  border: 0;
+  color: var(--muted);
+}
+.imp-dialog button:hover {
+  background: var(--bg);
+}
+.imp-dialog .imp-primary {
+  background: var(--accent);
+  color: var(--surface);
+  border-color: var(--accent);
+}
+.imp-dialog .imp-primary:hover {
+  background: color-mix(in srgb, var(--accent) 90%, var(--ink));
+}
+.imp-dialog button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.imp-body {
+  padding: 22px 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.imp-dialog label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 550;
+  min-width: 0;
+}
+.imp-dialog :is(select, input:not([type='checkbox']), textarea) {
+  border-radius: 7px;
+  min-width: 0;
+  width: 100%;
+  min-height: 35px;
+  padding: 6px 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  border: 1px solid var(--line);
+}
+.imp-dialog textarea {
+  resize: vertical;
+  line-height: 1.55;
+  min-height: 150px;
+}
+.imp-dialog .imp-drop {
+  position: relative;
+  text-align: center;
+  justify-items: center;
+  padding: 38px 5px;
+  border: 1px dashed var(--muted);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.imp-drop:focus-within,
+.imp-drop:hover {
+  outline: 2px solid var(--accent);
+}
+.imp-drop svg {
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.imp-drop input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.imp-fields {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  border: 0;
+}
+.imp-tokens,
+.imp-check {
+  grid-column: span 2;
+}
+.imp-fields .imp-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 450;
+}
+.imp-check input {
+  accent-color: var(--accent);
+  margin: 0;
+  width: 16px;
+  height: 16px;
+}
+.imp-warn {
+  margin-top: 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: color-mix(in srgb, #e49b27 13%, var(--surface));
+  padding: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.imp-warn ul {
+  margin: 8px 0 0;
+  padding-left: 21px;
+  max-height: 130px;
+  overflow: auto;
+}
+.imp-warn summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.imp-warn svg {
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+.imp-results[aria-busy='true'] {
+  opacity: 0.5;
+}
+.imp-results h3 {
+  margin-top: 24px;
+  font-size: 16px;
+  letter-spacing: -0.2px;
+}
+.imp-table {
+  max-height: 255px;
+  overflow: auto;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.imp-table table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.imp-table :is(th, td) {
+  text-align: left;
+  padding: 8px 12px;
+  min-width: 66px;
+  max-width: 280px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.imp-table th {
+  font-weight: 550;
+}
+.imp-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  color: var(--muted);
+}
+.imp-table tbody :is(th, td) {
+  border-top: 1px solid var(--line);
+}
+.imp-table .imp-raw {
+  min-width: 116px;
+  white-space: pre-wrap;
+}
+.imp-table td select {
+  min-width: 150px;
+}
+.imp-table small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.imp-invalid {
+  background: color-mix(in srgb, #e49b27 15%, var(--surface));
+}
+@media (max-width: 660px) {
+  .imp-header,
+  .imp-body,
+  .imp-footer {
+    padding: 14px;
+  }
+  .imp-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .imp-dialog :is(select, input:not([type='checkbox']), textarea) {
+    font-size: 16px;
+  }
+  .imp-dialog button {
+    min-height: 40px;
+  }
+}
+.imp-dialog .imp-quality select {
+  min-width: 164px;
+}
+.imp-table thead th {
+  white-space: nowrap;
+}
+@media (max-width: 660px) {
+  .imp-quality {
+    max-height: 320px;
+  }
+  .imp-quality table,
+  .imp-quality tbody {
+    display: block;
+  }
+  .imp-quality thead {
+    position: absolute;
+    clip-path: inset(100%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .imp-quality tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 10px;
+  }
+  .imp-quality tbody tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  .imp-quality tbody :is(th, td) {
+    padding: 0;
+    min-width: 0;
+    max-width: none;
+    border: 0;
+  }
+  .imp-quality tbody th,
+  .imp-quality td:first-of-type {
+    grid-column: 1/-1;
+  }
+  .imp-quality td:nth-of-type(n + 2) {
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .imp-quality td::before {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .imp-quality td:nth-of-type(2)::before {
+    content: 'Valid';
+  }
+  .imp-quality td:nth-of-type(3)::before {
+    content: 'Missing';
+  }
+  .imp-quality td:nth-of-type(4)::before {
+    content: 'Invalid';
+  }
+}

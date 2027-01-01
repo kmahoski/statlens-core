@@ -1,0 +1,43 @@
+{
+  "name": "statlens-core",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack && node Scripts/offline.mjs",
+    "test": "vitest run",
+    "start": "node Scripts/serve.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.3",
+    "@noble/hashes": "^2.5.1",
+    "d3-array": "^3.2.5",
+    "d3-format": "^3.1.3",
+    "d3-scale": "^4.0.3",
+    "fflate": "^0.8.4",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.98.0",
+    "next": "^16.5.3",
+    "papaparse": "^5.7.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "svg2pdf.js": "^2.10.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/d3-array": "^3.2.2",
+    "@types/d3-format": "^3.0.4",
+    "@types/d3-scale": "^4.0.9",
+    "@types/node": "^26.6.12",
+    "@types/papaparse": "^5.5.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "fake-indexeddb": "^6.2.9",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
